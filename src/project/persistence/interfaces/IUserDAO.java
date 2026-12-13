@@ -6,13 +6,23 @@ package project.persistence.interfaces;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import project.common.enums.UserState;
 import project.persistence.dto.UserDTO;
 
 /**
  *
  * @author josem
  */
-public interface UserDAO {
+public interface IUserDAO{
+        
+    boolean insertUser(UserDTO userDto) throws SQLException, IOException;
+    
+    boolean updateUserStatus(int userId, UserState userState) throws SQLException, IOException;
+
     UserDTO getUserByUsernameAndPassword(String username, String password) throws SQLException, IOException;
+    
+    boolean isNameRegistered(String username) throws SQLException, IOException;
+    
+    
     
 }
