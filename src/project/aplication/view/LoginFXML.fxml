@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="560.0" prefWidth="900.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="project.aplication.controller.LoginFXMLController">
+   <children>
+      <Label layoutX="246.0" layoutY="68.0" text="Sistema Gestor de Tutorias" textAlignment="CENTER">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Label>
+      <TextField fx:id="userTextField" layoutX="286.0" layoutY="247.0" prefHeight="25.0" prefWidth="374.0" />
+      <Label layoutX="286.0" layoutY="220.0" text="Usuario">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="286.0" layoutY="308.0" text="Contraseña">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="390.0" layoutY="155.0" text="Inicio de Sesion">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Button layoutX="416.0" layoutY="415.0" mnemonicParsing="false" onAction="#handleLoginButton" text="Iniciar Sesion" />
+      <Label fx:id="userErrorLabel" layoutX="286.0" layoutY="272.0" text="Label Error" />
+      <Label fx:id="passwordErrorLabel" layoutX="286.0" layoutY="360.0" text="Label Error" />
+      <PasswordField fx:id="passwordField" layoutX="286.0" layoutY="335.0" prefHeight="25.0" prefWidth="374.0" />
+   </children>
+</AnchorPane>

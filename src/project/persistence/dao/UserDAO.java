@@ -4,11 +4,12 @@
  */
 package project.persistence.dao;
 
-import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import project.common.enums.UserRole;
@@ -16,6 +17,7 @@ import project.common.enums.UserState;
 import project.common.util.SystemLogger;
 import project.persistence.database.DBConnector;
 import project.persistence.dto.UserDTO;
+import project.persistence.dto.UserViewDTO;
 import project.persistence.interfaces.IUserDAO;
 
 /**
@@ -41,6 +43,14 @@ public class UserDAO implements IUserDAO{
     
     private static final String IS_NAME_REGISTERED =
     "SELECT EXISTS (SELECT 1 FROM usuario WHERE nombre_usuario = ?)";
+    
+    /**
+     * Consulta para la vista de los usuarios, del menu de administrador
+     */
+    private static final String GET_ALL_USERS_VIEWS =
+    "SELECT * FROM vista_usuarios ORDER BY nombre_persona ASC";
+    
+    
 
     /**
      * Inserta un nuevo usuario en la base de datos.
@@ -51,7 +61,7 @@ public class UserDAO implements IUserDAO{
      */
     @Override
     public boolean insertUser(UserDTO userDto)throws SQLException {
-        try(Connection connection = DBConnector.getInstance().getConnection();
+        try (Connection connection = DBConnector.getInstance().getConnection();
             PreparedStatement statement = connection.prepareStatement(INSERT_USER);
         ){
             statement.setString(1, userDto.getUserName());
@@ -75,9 +85,9 @@ public class UserDAO implements IUserDAO{
      */
     @Override
     public boolean updateUserStatus(int userId, UserState userState) throws SQLException {
-        try(Connection connection = DBConnector.getInstance().getConnection();
+        try (Connection connection = DBConnector.getInstance().getConnection();
             PreparedStatement statement = connection.prepareStatement(UPDATE_USER_STATUS);
-        ){
+        ) {
             statement.setString(1, userState.name());
             statement.setInt(2, userId);
             return statement.executeUpdate() > 0;
@@ -97,20 +107,20 @@ public class UserDAO implements IUserDAO{
      */
     @Override
     public UserDTO getUserByUsernameAndPassword(String username, String password) throws SQLException {
-        try(Connection connection = DBConnector.getInstance().getAuthenticationConnection();
+        try (Connection connection = DBConnector.getInstance().getAuthenticationConnection();
             PreparedStatement statement = connection.prepareStatement(GET_USER_BY_NAME_AND_PASSWORD);
-        ){
+        ) {
             statement.setString(1, username);
             statement.setString(2, password);
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
-                    return UserDTO.builder().
-                    userId(resultSet.getInt("id_usuario")).
-                    userName(resultSet.getString("nombre_usuario")).
-                    password(resultSet.getString("contrasena")).
-                    userRole(UserRole.valueOf(resultSet.getString("rol"))).
-                    userState(UserState.valueOf(resultSet.getString("estado"))).
-                    build();
+                    return UserDTO.builder()
+                    .userId(resultSet.getInt("id_usuario"))
+                    .userName(resultSet.getString("nombre_usuario"))
+                    .password(resultSet.getString("contrasena"))
+                    .userRole(UserRole.valueOf(resultSet.getString("rol")))
+                    .userState(UserState.valueOf(resultSet.getString("estado")))
+                    .build();
                 }
             }
         } catch (SQLException sqlex) {
@@ -130,7 +140,8 @@ public class UserDAO implements IUserDAO{
     @Override
     public boolean isNameRegistered(String username) throws SQLException {
         try (Connection connection = DBConnector.getInstance().getConnection();
-            PreparedStatement statement = connection.prepareStatement(IS_NAME_REGISTERED)) {
+            PreparedStatement statement = connection.prepareStatement(IS_NAME_REGISTERED);
+        ) {
             statement.setString(1, username);
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
@@ -144,6 +155,32 @@ public class UserDAO implements IUserDAO{
             LOGGER.log(Level.SEVERE, "Error SQL al verificar el nombre de usuario.", sqlex);
             throw sqlex;
         }
+    }
+    
+    /**
+     * Obtiene lista de Usuarios registrada en el sistema.
+     *
+     * @return lista de Usuarios y los nombres de cada Alumno y Tutor.
+     * @throws SQLException si ocurre un error con la base de datos.
+     */
+    @Override
+    public List<UserViewDTO> getAllUsers() throws SQLException {
+        List<UserViewDTO> users = new ArrayList<>();
+        try (Connection connection = DBConnector.getInstance().getConnection();
+             PreparedStatement statement = connection.prepareStatement(GET_ALL_USERS_VIEWS);
+             ResultSet resultSet = statement.executeQuery();
+        ) {
+            while (resultSet.next()) {
+                UserViewDTO userViewDto = UserViewDTO.builder()
+                .personName(resultSet.getString("nombre_persona"))
+                .userRole(UserRole.valueOf(resultSet.getString("rol")))
+                .userName(resultSet.getString("nombre_usuario"))
+                .userState(UserState.valueOf(resultSet.getString("estado")))
+                .build();      
+                users.add(userViewDto);
+            }
+        }
+        return users;
     }
 
 }

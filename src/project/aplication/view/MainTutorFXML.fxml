@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="600.0" maxWidth="1200.0" minHeight="600.0" minWidth="1200.0" prefHeight="600.0" prefWidth="1200.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="project.aplication.controller.MainStudentFXMLController">
+
+    <left>
+        <VBox prefHeight="600.0" prefWidth="250.0" spacing="12.0" styleClass="sidebar">
+            <padding>
+                <Insets bottom="24.0" left="20.0" right="20.0" top="28.0" />
+            </padding>
+            <children>
+   
+                <Label styleClass="sidebar-title" text="Sistema Gestor de Horarios para Tutorias" wrapText="true">
+                    <font>
+                        <Font name="System Bold" size="20.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets bottom="20.0" />
+                    </VBox.margin>
+                </Label>
+                <Button fx:id="calendarButton" maxWidth="Infinity" minHeight="40.0" onAction="#handleCalendarButton" styleClass="nav-button" text="Calendario" />
+                <Button fx:id="appointmentButton" maxWidth="Infinity" minHeight="40.0" onAction="#handleAppointmentButton" styleClass="nav-button, nav-button-active" text="Citas" />   
+                <Button fx:id="reportButton" maxWidth="Infinity" minHeight="40.0" onAction="#handleReportButton" styleClass="nav-button" text="Reportes" />
+                <Button fx:id="assignmentButton" layoutX="30.0" layoutY="264.0" maxWidth="Infinity" minHeight="40.0" onAction="#handleAssignmentButton" styleClass="nav-button" text="Asignaciones" />
+                <Region VBox.vgrow="ALWAYS" />
+                <VBox spacing="8.0">
+                    <children>
+                        <Label fx:id="usernameLabel" prefHeight="17.0" prefWidth="210.0" styleClass="user-label" text="Label Usuario Tutor">
+                            <font>
+                                <Font size="12.0" />
+                            </font>
+                        </Label>
+                       <Button fx:id="logoutButton" maxWidth="Infinity" minHeight="34.0" onAction="#handleLogoutButton" styleClass="logout-button" text="Cerrar Sesion" />
+                    </children>
+               </VBox>
+           </children>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentAreaPane" prefHeight="600.0" prefWidth="950.0" styleClass="content-area">
+            <padding>
+                <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+            </padding>
+        </StackPane>
+    </center>
+
+</BorderPane>

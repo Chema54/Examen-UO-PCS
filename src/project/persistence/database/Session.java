@@ -22,7 +22,6 @@ public class Session {
         if (instance == null) {
             instance = new Session();
         }
-
         return instance;
     }
 
